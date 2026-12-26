@@ -7,7 +7,7 @@ let correctAnswerArray = [];
 let selectedAnswerArray = [];
 let answerssArray = [];
 let answersID = {};
-let score = 0;
+// let score = 0;
 
 class QuizResult extends React.Component {
   state = {
@@ -22,7 +22,7 @@ class QuizResult extends React.Component {
   componentDidMount() {
     this.loadAnswers();
     this.calculatePercentage();
-    this.calculateScore();
+    // this.calculateScore();
   }
   handleClick() {
     this.setState({
@@ -73,13 +73,13 @@ class QuizResult extends React.Component {
     let calcCorrectPercentage = Math.floor((counts / 10) * 100);
     this.setState({ correctPercentage: calcCorrectPercentage });
   }
-  calculateScore() {
-    for (let i = 0; i < selectedAnswerArray.length; i++) {
-      if (selectedAnswerArray[i] == correctAnswerArray[i]) {
-        score += 5;
-      }
-    }
-  }
+  // calculateScore() {
+  //   for (let i = 0; i < selectedAnswerArray.length; i++) {
+  //     if (selectedAnswerArray[i] == correctAnswerArray[i]) {
+  //       score += 5;
+  //     }
+  //   }
+  // }
 
   updateDB() {
     console.log("Component will called");
@@ -96,7 +96,7 @@ class QuizResult extends React.Component {
          You took {this.props.stoppedMinute}:{this.props.stoppedSecond} to 
         complete the quiz with {this.state.correctPercentage}% Accuracy.
                 <br/> 
-          Your Total Score: {score}
+          Your Total Score: {this.state.numOfCorrectAnswer * 5}
         </h1>
         {/* <ProgressBar>
           <ProgressBar
