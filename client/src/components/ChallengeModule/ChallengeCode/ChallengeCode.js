@@ -44,7 +44,9 @@ class ChallengeCode extends React.Component {
       let t1 = performance.now();
       temp = eval(currentValue.concat(testcase.test));
       let t2 = performance.now();
-      if (typeof temp === "boolean") temp = temp.toString();
+      if (typeof temp === "boolean" || typeof temp === "number") {
+  temp = temp.toString();
+}
       let testButton = document.querySelector(`#test${testCaseNo}`);
       if (temp === testcase.result) {
         testCasesPassed++;
